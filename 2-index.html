@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أدوات أحمد</title>
 <meta name="description" content="أدوات ذكاء اصطناعى مجانية فى شاشة واحدة: صور، صوت مصرى، كتابة، كود، وتفريغ كلام.">
-<meta name="theme-color" content="#0e1011">
+<meta name="theme-color" content="#f7f7f5">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -114,7 +114,7 @@ html[data-theme="dark"] a.link{color:var(--accent)}
 .notecard b{display:block;color:var(--text);font-weight:600;margin-bottom:2px;font-size:14px}
 
 /* bottom nav */
-.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:var(--s4);
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;justify-content:space-around;gap:4px;
   padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
 .tabbtn{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--muted);
   font:inherit;font-size:12px;cursor:pointer;padding:4px 10px;border-radius:10px;transition:color .15s ease}
@@ -189,19 +189,27 @@ html[data-theme="light"] .tabbtn.on{color:var(--accent)}
         <button class="chip" data-mode="code" type="button">كود</button>
       </div>
       <textarea id="writeInput" rows="5" placeholder="اكتب سؤالك أو النص اللى عايز تلخصه أو تترجمه…"></textarea>
-      <button class="go" id="writeGo" type="button">نفّذ</button>
+      <div class="actions">
+        <button class="go" id="writeGo" type="button">نفّذ</button>
+        <button class="iconbtn small" id="writeMic" type="button" aria-label="اكتب بالصوت" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+      </div>
       <p class="err" id="writeErr" hidden></p>
       <pre id="writeOut" hidden></pre>
+      <button class="chip share" id="shareWrite" type="button" hidden>شارك</button>
       <p class="hint">طلب واحد كل ٤٥ ثانية على الحساب المجانى.</p>
     </div>
 
     <div class="panel" id="panel-image">
       <textarea id="imgInput" rows="3" placeholder="اوصف الصورة: قطة صغيرة على سجادة، إضاءة دافية"></textarea>
-      <button class="go" id="imgGo" type="button">اعمل الصورة</button>
+      <div class="actions">
+        <button class="go" id="imgGo" type="button">اعمل الصورة</button>
+        <button class="iconbtn small" id="imgMic" type="button" aria-label="اوصف بالصوت" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+      </div>
       <p class="err" id="imgErr" hidden></p>
       <div id="imgOut" hidden>
         <img class="out" id="imgEl" alt="الصورة اللى اتولدت">
         <p style="margin:8px 0 0"><a class="link" id="imgLink" href="#" target="_blank" rel="noreferrer">افتح الصورة واحفظها</a></p>
+        <button class="chip share" id="shareImage" type="button" style="margin-top:8px">شارك</button>
       </div>
     </div>
 
@@ -211,21 +219,29 @@ html[data-theme="light"] .tabbtn.on{color:var(--accent)}
         <button class="chip on" data-voice="ar-EG-SalmaNeural - ar-EG (Female)" type="button">ست (سلمى)</button>
         <button class="chip" data-voice="ar-EG-ShakirNeural - ar-EG (Male)" type="button">راجل (شاكر)</button>
       </div>
-      <button class="go" id="ttsGo" type="button">حوّله لصوت</button>
+      <div class="actions">
+        <button class="go" id="ttsGo" type="button">حوّله لصوت</button>
+        <button class="iconbtn small" id="ttsMic" type="button" aria-label="اكتب بالصوت" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+      </div>
       <p class="err" id="ttsErr" hidden></p>
       <audio id="ttsAudio" controls hidden></audio>
       <label class="filelabel"><input type="file" id="sttFile" accept="audio/*,video/*"><span id="sttName">اختار ملف صوت أو فيديو</span></label>
       <button class="go" id="sttGo" type="button">فرّغ الكلام</button>
       <p class="err" id="sttErr" hidden></p>
       <pre id="sttOut" hidden></pre>
+      <button class="chip share" id="shareStt" type="button" hidden>شارك</button>
       <p class="hint">ملف أقل من دقيقتين بيخلص أسرع.</p>
     </div>
 
     <div class="panel" id="panel-code">
       <textarea id="codeInput" rows="5" placeholder="اطلب كود: سكريبت يغير اسم كل الصور فى فولدر"></textarea>
-      <button class="go" id="codeGo" type="button">نفّذ</button>
+      <div class="actions">
+        <button class="go" id="codeGo" type="button">نفّذ</button>
+        <button class="iconbtn small" id="codeMic" type="button" aria-label="اطلب بالصوت" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+      </div>
       <p class="err" id="codeErr" hidden></p>
       <pre id="codeOut" hidden></pre>
+      <button class="chip share" id="shareCode" type="button" hidden>شارك</button>
     </div>
   </main>
 
@@ -250,9 +266,44 @@ html[data-theme="light"] .tabbtn.on{color:var(--accent)}
     <div class="notecard" style="margin-top:12px"><b>الأدوات اللى بتفتح فى تاب</b>مفيش ليها API مجانى، فبتفتح فى تاب بحسابك. مفيش أى حاجة بتتخزن هنا.</div>
   </main>
 
+  <main class="tab" id="tab-history" hidden>
+    <h2 class="label">آخر اللى عملته</h2>
+    <div id="historyList"></div>
+    <button class="chip" id="clearHistory" type="button" style="margin-top:16px">امسح السجل</button>
+  </main>
+
+  <main class="tab" id="tab-channels" hidden>
+    <h2 class="label">القناة</h2>
+    <div class="chips" id="chPick">
+      <button class="chip on" data-ch="ghayma" type="button">غيمة كيدز</button>
+      <button class="chip" data-ch="dhakirat" type="button">ذاكرة الأرض</button>
+    </div>
+    <h2 class="label">المولّد</h2>
+    <div class="chips" id="genPick">
+      <button class="chip on" data-gen="ideas" type="button">أفكار حلقات</button>
+      <button class="chip" data-gen="titles" type="button">عناوين</button>
+      <button class="chip" data-gen="desc" type="button">وصف وهاشتاجات</button>
+      <button class="chip" data-gen="thumbs" type="button">ثامبنيل</button>
+    </div>
+    <h2 class="label">الموضوع</h2>
+    <textarea id="chInput" rows="3" placeholder="اكتب موضوع الحلقة أو كلمة مفتاحية"></textarea>
+    <div class="actions" style="margin-top:12px">
+      <button class="go" id="chGo" type="button">ولّد</button>
+      <button class="iconbtn small" id="chMic" type="button" aria-label="اكتب بالصوت" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+    </div>
+    <p class="err" id="chErr" hidden></p>
+    <pre id="chOut" hidden></pre>
+    <div class="actions" style="margin-top:8px">
+      <button class="chip" id="chCopy" type="button" hidden>انسخ</button>
+      <button class="chip share" id="chShare" type="button" hidden>شارك</button>
+    </div>
+  </main>
+
   <nav class="tabbar">
     <button class="tabbtn on" data-tab="tools" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>أدوات</span></button>
     <button class="tabbtn" data-tab="assistant" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span>مساعد</span></button>
+    <button class="tabbtn" data-tab="channels" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M8 6 10 3h4l2 3"/><circle cx="12" cy="12.5" r="3"/></svg><span>قنواتى</span></button>
+    <button class="tabbtn" data-tab="history" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span>السجل</span></button>
     <button class="tabbtn" data-tab="settings" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>إعدادات</span></button>
   </nav>
 </div>
@@ -523,6 +574,8 @@ document.addEventListener('visibilitychange', () => {
 
   var tabs = { tools: document.getElementById('tab-tools'),
                assistant: document.getElementById('tab-assistant'),
+               channels: document.getElementById('tab-channels'),
+               history: document.getElementById('tab-history'),
                settings: document.getElementById('tab-settings') };
   var navBtns = document.querySelectorAll('.tabbtn');
   function showTab(name){
@@ -566,6 +619,288 @@ document.addEventListener('visibilitychange', () => {
       grid.style.display = shown ? '' : 'none';
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var HKEY = 'ahmed-tools-history';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function readHistory(){
+    try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch (e) { return []; }
+  }
+  function writeHistory(list){
+    try { localStorage.setItem(HKEY, JSON.stringify(list.slice(0, 20))); } catch (e) {}
+  }
+  function pushHistory(entry){
+    var list = readHistory();
+    if (list.length && list[0].text === entry.text && list[0].kind === entry.kind) return;
+    list.unshift(entry);
+    writeHistory(list);
+    renderHistory();
+  }
+  function timeLabel(ts){
+    var d = new Date(ts), now = new Date();
+    var sameDay = d.toDateString() === now.toDateString();
+    var hh = d.getHours() % 12 || 12, mm = ('0' + d.getMinutes()).slice(-2);
+    return (sameDay ? 'النهاردة ' : d.getDate() + '/' + (d.getMonth() + 1) + ' ') + hh + ':' + mm;
+  }
+  function renderHistory(){
+    var box = $('historyList');
+    if (!box) return;
+    var list = readHistory();
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">لسه مفيش نتايج محفوظة. أى نتيجة تطلع من الأدوات هتتحفظ هنا لوحدها.</p>';
+      return;
+    }
+    box.innerHTML = '';
+    list.forEach(function(item, idx){
+      var btn = document.createElement('button');
+      btn.className = 'hitem';
+      btn.type = 'button';
+      var meta = document.createElement('span');
+      meta.className = 'hmeta';
+      meta.innerHTML = '<span>' + item.kind + '</span><span>' + timeLabel(item.at) + '</span>';
+      var txt = document.createElement('span');
+      txt.className = 'htext';
+      txt.textContent = item.text;
+      btn.appendChild(meta); btn.appendChild(txt);
+      btn.addEventListener('click', function(){
+        openEntry(item);
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function showTab(name){
+    var map = { tools: 'tab-tools', assistant: 'tab-assistant', channels: 'tab-channels', history: 'tab-history', settings: 'tab-settings' };
+    Object.keys(map).forEach(function(k){ var el = $(map[k]); if (el) el.hidden = (k !== name); });
+    document.querySelectorAll('.tabbtn').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-tab') === name);
+    });
+    window.scrollTo(0, 0);
+  }
+  function showPanel(name){
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'panel-' + name); });
+    document.querySelectorAll('.segbtn').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-panel') === name);
+    });
+  }
+
+  function openEntry(item){
+    showTab('assistant');
+    if (item.panel) showPanel(item.panel);
+    var map = { chat: ['writeInput','writeOut'], image: ['imgInput','imgOut'], voice: ['ttsInput','ttsAudio'], stt: ['sttFile','sttOut'], code: ['codeInput','codeOut'], channels: ['chInput','chOut'] };
+    var ids = map[item.panel] || [];
+    if (item.prompt && ids[0] && $(ids[0]) && 'value' in $(ids[0])) $(ids[0]).value = item.prompt;
+    if (item.text) {
+      if (item.panel === 'image' && item.url) {
+        $('imgEl').src = item.url; $('imgLink').href = item.url; $('imgOut').hidden = false;
+      } else if (item.panel === 'voice' && item.url) {
+        $('ttsAudio').src = item.url; $('ttsAudio').hidden = false;
+      } else if (item.panel === 'channels') {
+        $('chOut').textContent = item.text; $('chOut').hidden = false;
+        $('chCopy').hidden = false; $('chShare').hidden = false;
+      } else if (item.panel === 'stt') {
+        $('sttOut').textContent = item.text; $('sttOut').hidden = false;
+      } else if (item.panel === 'code') {
+        $('codeOut').textContent = item.text; $('codeOut').hidden = false;
+      } else {
+        $('writeOut').textContent = item.text; $('writeOut').hidden = false;
+      }
+    }
+  }
+
+  // share
+  function share(label, text, url){
+    var body = (label ? label + '\n' : '') + (text || '') + (url ? '\n' + url : '');
+    body = body.slice(0, 1500);
+    if (navigator.share) {
+      navigator.share({ title: 'أدوات أحمد', text: body }).catch(function(){});
+      return;
+    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(body), '_blank');
+  }
+  function wireShare(btnId, getter){
+    var b = $(btnId);
+    if (!b) return;
+    b.addEventListener('click', function(){ getter(); });
+  }
+  wireShare('shareWrite', function(){
+    var t = $('writeOut').textContent.trim();
+    if (t) share('من أدوات أحمد', t, null);
+  });
+  wireShare('shareCode', function(){
+    var t = $('codeOut').textContent.trim();
+    if (t) share('كود من أدوات أحمد', t, null);
+  });
+  wireShare('shareStt', function(){
+    var t = $('sttOut').textContent.trim();
+    if (t) share('تفريغ من أدوات أحمد', t, null);
+  });
+  wireShare('shareImage', function(){
+    var u = $('imgEl').src;
+    if (u) share('صورة من أدوات أحمد', $('imgInput').value, u);
+  });
+
+  // record results automatically
+  function watch(el, kind, panel, getText, getExtra){
+    if (!el) return;
+    var last = '';
+    var obs = new MutationObserver(function(){
+      if (el.hidden) return;
+      var text = (getText() || '').trim();
+      if (!text || text === last) return;
+      last = text;
+      var extra = getExtra ? getExtra() : {};
+      pushHistory({ kind: kind, panel: panel, text: text, prompt: extra.prompt || '', url: extra.url || '', at: Date.now() });
+      var shareBtn = { chat: 'shareWrite', code: 'shareCode', stt: 'shareStt', image: 'shareImage' }[panel];
+      if (shareBtn && $(shareBtn)) $(shareBtn).hidden = false;
+    });
+    obs.observe(el, { attributes: true, childList: true, subtree: true, characterData: true });
+  }
+  watch($('writeOut'), 'محادثة', 'chat', function(){ return $('writeOut').textContent; }, function(){ return { prompt: $('writeInput').value }; });
+  watch($('codeOut'), 'كود', 'code', function(){ return $('codeOut').textContent; }, function(){ return { prompt: $('codeInput').value }; });
+  watch($('sttOut'), 'تفريغ', 'stt', function(){ return $('sttOut').textContent; }, function(){ return {}; });
+  watch($('imgOut'), 'صورة', 'image', function(){ return $('imgInput').value || 'صورة'; }, function(){ return { prompt: $('imgInput').value, url: $('imgEl').src }; });
+  watch($('ttsAudio'), 'صوت', 'voice', function(){ return $('ttsInput').value; }, function(){ return { prompt: $('ttsInput').value, url: $('ttsAudio').src }; });
+
+  // mic (speech to text)
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function wireMic(btnId, inputId){
+    var btn = $(btnId), input = $(inputId);
+    if (!btn || !input) return;
+    if (!SR) { btn.hidden = true; return; }
+    btn.hidden = false;
+    var rec = null, base = '';
+    btn.addEventListener('click', function(){
+      if (rec) { try { rec.stop(); } catch (e) {} return; }
+      rec = new SR();
+      rec.lang = 'ar-EG';
+      rec.interimResults = true;
+      rec.continuous = false;
+      base = input.value ? input.value + ' ' : '';
+      btn.classList.add('rec');
+      rec.onresult = function(ev){
+        var text = '';
+        for (var i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
+        input.value = base + text;
+      };
+      rec.onerror = function(){ btn.classList.remove('rec'); rec = null; };
+      rec.onend = function(){ btn.classList.remove('rec'); rec = null; };
+      try { rec.start(); } catch (e) { btn.classList.remove('rec'); rec = null; }
+    });
+  }
+  wireMic('writeMic', 'writeInput');
+  wireMic('imgMic', 'imgInput');
+  wireMic('ttsMic', 'ttsInput');
+  wireMic('codeMic', 'codeInput');
+
+  var clear = $('clearHistory');
+  if (clear) clear.addEventListener('click', function(){
+    writeHistory([]);
+    renderHistory();
+  });
+
+  window.__renderHistory = renderHistory;
+  renderHistory();
+})();
+</script>
+
+<script>
+(function(){
+  var TEXT_API = 'https://text.pollinations.ai';
+  var CHANNELS = {
+    ghayma: {
+      name: 'غيمة كيدز',
+      sys: 'أنت كاتب محتوى لقناة أطفال عربية اسمها غيمة كيدز، الجمهور عمره حوالى ٣ سنين. الشخصيات: نونو (نجمة صغيرة)، بوبو (أرنب لطيف بقبعة زرقاء)، ليلى والدبدوب. الحلقات ٩٠ ثانية وشورت. الأسلوب: جمل قصيرة جدًا، مفردات بسيطة، تكرار لطيف، إيقاع هادى، قيم إيجابية (مشاركة، ترتيب، ألوان، أرقام، صداقة). ممنوع: خوف، عنف، مواضيع كبيرة، سخرية، أى حاجة مش مناسبة للأطفال. المحتوى مخصص للأطفال (Made for kids). اكتب بالمصرى البسيط اللى يفهمه طفل ٣ سنين.'
+    },
+    dhakirat: {
+      name: 'ذاكرة الأرض',
+      sys: 'أنت كاتب محتوى لقناة «ذاكرة الأرض» للقصص الغامضة الحقيقية. الحلقة ١٠–١٢ دقيقة بنَفَس تشويقى: تبدأ بسؤال محيّر، تبني التوتر تدريجيًا، تكشف المعلومة قطرة قطرة، وتنتهي بفكرة تخلّى المشاهد يفكر. الشورت بيبدأ باللغز من أول فريم. ممنوع: دماء أو تفاصيل مقززة، اتهام أشخاص حقيقيين، اختلاق وقائع — لو المعلومة غير مؤكدة اكتب «يُقال». لغة عربية فصحى مبسطة بنَفَس حكى، جمل متوسطة، إيقاع مشوّق.'
+    }
+  };
+  var GENERATORS = {
+    ideas: { ask: 'اقترح ٥ أفكار حلقات عن الموضوع اللى جاى. لكل فكرة: عنوان قصير، وفى سطر واحد اللغز أو الفكرة، وفى سطر تانى إزاى تبدأ الحلقة. رقمهم ١ إلى ٥. من غير مقدمات.' },
+    titles: { ask: 'اكتب ١٠ عناوين جذابة لنفس الموضوع، كل عنوان فى سطر لوحده، من غير ترقيم ولا شرح. خليهم متنوعين: سؤال، مفاجأة، فضول.' },
+    desc: { ask: 'اكتب وصف جاهز للنشر: أول سطرين بيشدّوا المشاهد، بعدهم ٣–٥ أسطر قصيرة عن الحلقة، وبعدهم سطر دعوة للاشتراك، وبعدهم ١٢ هاشتاج مناسب للقناة. من غير مقدمات.' },
+    thumbs: { ask: 'اقترح ٣ أفكار ثامبنيل بصرية. لكل فكرة: وصف المشهد، مكان النص على الصورة، والنص القصير اللى يتكتب، والإحساس اللونى. من غير مقدمات.' }
+  };
+
+  var ch = 'ghayma', gen = 'ideas';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function paint(){
+    document.querySelectorAll('#chPick .chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-ch') === ch); });
+    document.querySelectorAll('#genPick .chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-gen') === gen); });
+  }
+  document.querySelectorAll('#chPick .chip').forEach(function(b){
+    b.addEventListener('click', function(){ ch = b.getAttribute('data-ch'); paint(); });
+  });
+  document.querySelectorAll('#genPick .chip').forEach(function(b){
+    b.addEventListener('click', function(){ gen = b.getAttribute('data-gen'); paint(); });
+  });
+
+  $('chGo').addEventListener('click', async function(){
+    var btn = $('chGo'), err = $('chErr'), out = $('chOut'), copyBtn = $('chCopy'), shareBtn = $('chShare');
+    var topic = $('chInput').value.trim();
+    if (!topic) { err.textContent = 'اكتب الموضوع الأول'; err.hidden = false; return; }
+    err.hidden = true; out.hidden = true; copyBtn.hidden = true; shareBtn.hidden = true;
+    btn.disabled = true; btn.textContent = 'بيولّد…';
+    try {
+      var system = CHANNELS[ch].sys + '\n\n' + GENERATORS[gen].ask;
+      var res = await fetch(TEXT_API + '/' + encodeURIComponent(topic) + '?model=openai-fast&system=' + encodeURIComponent(system));
+      var body = await res.text();
+      if (res.status === 402) throw new Error('الحد المجانى: طلب واحد كل ٤٥ ثانية. استنى شوية وجرب تانى.');
+      if (!res.ok) throw new Error('الخدمة ردت بخطأ (' + res.status + ')');
+      out.textContent = body.trim(); out.hidden = false;
+      copyBtn.hidden = false; shareBtn.hidden = false;
+      try {
+        var key = 'ahmed-tools-history';
+        var list = JSON.parse(localStorage.getItem(key) || '[]');
+        list.unshift({ kind: 'قنواتى · ' + CHANNELS[ch].name, panel: 'channels', text: out.textContent, prompt: topic, at: Date.now() });
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
+        if (window.__renderHistory) window.__renderHistory();
+      } catch (e) {}
+    } catch (e) {
+      err.textContent = e && e.message ? e.message : 'حصل خطأ غير متوقع';
+      err.hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = 'ولّد';
+    }
+  });
+
+  $('chCopy').addEventListener('click', async function(){
+    var text = $('chOut').textContent;
+    try { await navigator.clipboard.writeText(text); $('chCopy').textContent = 'اتنسخ'; }
+    catch (e) { $('chCopy').textContent = 'مقدرتش أنسخ'; }
+    setTimeout(function(){ $('chCopy').textContent = 'انسخ'; }, 1800);
+  });
+
+  $('chShare').addEventListener('click', function(){
+    var text = $('chOut').textContent.slice(0, 1500);
+    if (navigator.share) { navigator.share({ title: 'أدوات أحمد', text: text }).catch(function(){}); return; }
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  });
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var mic = $('chMic'), input = $('chInput');
+  if (!SR) { mic.hidden = true; }
+  else {
+    mic.hidden = false;
+    var rec = null, base = '';
+    mic.addEventListener('click', function(){
+      if (rec) { try { rec.stop(); } catch (e) {} return; }
+      rec = new SR(); rec.lang = 'ar-EG'; rec.interimResults = true; rec.continuous = false;
+      base = input.value ? input.value + ' ' : '';
+      mic.classList.add('rec');
+      rec.onresult = function(ev){ var t = ''; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript; input.value = base + t; };
+      rec.onerror = function(){ mic.classList.remove('rec'); rec = null; };
+      rec.onend = function(){ mic.classList.remove('rec'); rec = null; };
+      try { rec.start(); } catch (e) { mic.classList.remove('rec'); rec = null; }
+    });
+  }
 })();
 </script>
 </body>
