@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أدوات أحمد</title>
+<meta name="description" content="أدوات ذكاء اصطناعى مجانية فى شاشة واحدة: صور، صوت مصرى، كتابة، كود، وتفريغ كلام.">
+<meta name="theme-color" content="#0e1011">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أدوات أحمد">
+<style>
+:root{
+  --bg:#0e1011; --surface:#16191b; --surface2:#1c2022; --text:#eceff1; --muted:#98a1a6;
+  --line:rgba(255,255,255,.08); --accent:#cfe7e1; --danger:#ff8a80;
+  --r:14px; --s1:8px; --s2:12px; --s3:16px; --s4:24px;
+  --font:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#f7f7f5; --surface:#ffffff; --surface2:#f0f0ed; --text:#0d1114; --muted:#5b6368;
+  --line:rgba(0,0,0,.12); --accent:#204a43; --danger:#c0392b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;transition:background .2s ease,color .2s ease}
+.wrap{max-width:520px;margin:0 auto;padding:0 var(--s3) calc(72px + env(safe-area-inset-bottom))}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s2);padding:var(--s3) 0 var(--s2);background:var(--bg);}
+h1{font-size:28px;line-height:1.25;font-weight:600;margin:0;letter-spacing:-.3px}
+.iconbtn{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0}
+.iconbtn svg{display:block}
+
+/* update bar */
+.updatebar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
+  margin:0 calc(var(--s3) * -1) var(--s1);padding:10px var(--s3);background:var(--accent);color:var(--bg);
+  font-size:14px;font-weight:600}
+html[data-theme="light"] .updatebar{color:#fff}
+.updatebar button{border:0;border-radius:999px;background:var(--bg);color:var(--text);font:inherit;font-size:14px;
+  font-weight:600;padding:6px 14px;cursor:pointer}
+.updatebar button[disabled]{opacity:.7}
+
+/* tabs */
+.tab{padding-bottom:var(--s4);animation:fade .18s ease}
+.tab[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.label{font-size:12px;font-weight:600;color:var(--muted);margin:var(--s4) 0 var(--s2);letter-spacing:.02em}
+.label:first-child{margin-top:var(--s2)}
+p.lead{font-size:14px;color:var(--muted);margin:0 0 var(--s2)}
+
+/* search */
+.search{width:100%;height:44px;padding:0 var(--s2);border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font:inherit;font-size:16px;margin-top:var(--s1)}
+.search::placeholder{color:var(--muted)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:var(--s2);border-radius:var(--r);border:1px solid var(--line);
+  background:var(--surface);color:var(--text);text-decoration:none;text-align:start;font:inherit;cursor:pointer;
+  min-height:100px;transition:border-color .15s ease,background .15s ease}
+.card:active{background:var(--surface2)}
+.card svg{opacity:.75;margin-bottom:2px}
+.cname{font-size:16px;font-weight:600;line-height:1.3}
+.cdesc{font-size:12px;color:var(--muted);line-height:1.45}
+.card.off{opacity:.45}
+.card.off .cdesc{color:var(--muted)}
+
+/* segmented control */
+.seg{display:flex;gap:6px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line);
+  margin-top:var(--s2);overflow-x:auto}
+.segbtn{flex:1;min-height:34px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;
+  font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;padding:0 10px}
+.segbtn.on{background:var(--surface2);color:var(--text)}
+
+/* panels */
+.panel{display:none;flex-direction:column;gap:var(--s2);margin-top:var(--s3)}
+.panel.on{display:flex;animation:fade .18s ease}
+textarea{width:100%;padding:var(--s2);border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  color:var(--text);font:inherit;font-size:16px;line-height:1.6;resize:vertical}
+textarea::placeholder{color:var(--muted)}
+textarea:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chip{min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;
+  color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--surface2);border-color:var(--line);color:var(--text);font-weight:600}
+.go{min-height:44px;padding:0 var(--s3);border:0;border-radius:12px;background:var(--accent);color:var(--bg);
+  font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+html[data-theme="light"] .go{color:#fff}
+.go[disabled]{opacity:.6}
+.err{color:var(--danger);font-size:14px;margin:0}
+pre{margin:0;padding:var(--s2);border-radius:12px;background:var(--surface2);font:inherit;font-size:14px;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}
+img.out{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--line)}
+audio{width:100%}
+a.link{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
+html[data-theme="dark"] a.link{color:var(--accent)}
+.filelabel{display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s2);border:1px dashed var(--line);
+  border-radius:12px;cursor:pointer;font-size:14px;color:var(--muted);background:var(--surface)}
+.filelabel input{position:absolute;width:1px;height:1px;opacity:0}
+.hint{color:var(--muted);font-size:12px;margin:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s3) 0;
+  border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .k{font-size:16px}
+.row .v{font-size:14px;color:var(--muted)}
+.notecard{border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);background:var(--surface);font-size:14px;
+  color:var(--muted)}
+.notecard b{display:block;color:var(--text);font-weight:600;margin-bottom:2px;font-size:14px}
+
+/* bottom nav */
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:var(--s4);
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.tabbtn{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--muted);
+  font:inherit;font-size:12px;cursor:pointer;padding:4px 10px;border-radius:10px;transition:color .15s ease}
+.tabbtn.on{color:var(--accent)}
+html[data-theme="light"] .tabbtn.on{color:var(--accent)}
+.tabbtn svg{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="updatebar" id="updateBar" hidden>
+    <span>فيه نسخة جديدة</span>
+    <button id="updateNow" type="button">حدّث</button>
+  </div>
+
+  <header class="topbar">
+    <h1>أدوات</h1>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل الوضع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg></button>
+  </header>
+
+  <!-- أدوات -->
+  <main class="tab" id="tab-tools">
+    <input class="search" id="toolSearch" type="search" placeholder="دوّر على أداة" aria-label="بحث">
+    <h2 class="label">جوه التطبيق</h2>
+    <div class="cards" id="cardsLocal">
+<button class="card" type="button" data-goto="chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg><span class="cname">محادثة</span><span class="cdesc">كتابة وتلخيص وترجمة</span></button>
+<button class="card" type="button" data-goto="image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span class="cname">صور</span><span class="cdesc">توليد صورة من وصف</span></button>
+<button class="card" type="button" data-goto="voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg><span class="cname">صوت مصرى</span><span class="cdesc">كلام لصوت مصرى وتفريغ</span></button>
+<button class="card" type="button" data-goto="code"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg><span class="cname">كود</span><span class="cdesc">طلب كود وشرح</span></button>
+    </div>
+    <h2 class="label">فيديو</h2>
+    <div class="cards" id="cardsVideo">
+<a class="card" href="https://labs.google/flow" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 5-3v9l-5-3Z"/></svg><span class="cname">Google Flow</span><span class="cdesc">فيديو Veo برصيد يومى</span></a>
+<a class="card" href="https://klingai.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 5-3v9l-5-3Z"/></svg><span class="cname">Kling AI</span><span class="cdesc">فيديو من صورة أو وصف</span></a>
+<a class="card" href="https://hailuoai.video/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 5-3v9l-5-3Z"/></svg><span class="cname">Hailuo AI</span><span class="cdesc">فيديو قصير برصيد يومى</span></a>
+<a class="card" href="https://pika.art/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 5-3v9l-5-3Z"/></svg><span class="cname">Pika</span><span class="cdesc">تحريك صورة لفيديو</span></a>
+<a class="card" href="https://www.capcut.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 5-3v9l-5-3Z"/></svg><span class="cname">CapCut</span><span class="cdesc">مونتاج وترجمة تلقائية</span></a>
+    </div>
+    <h2 class="label">مساعدين</h2>
+    <div class="cards" id="cardsAI">
+<a class="card" href="https://chatgpt.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span class="cname">ChatGPT</span><span class="cdesc">النسخة المجانية بحسابك</span></a>
+<a class="card" href="https://claude.ai/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span class="cname">Claude</span><span class="cdesc">كتابة وتحليل طويل</span></a>
+<a class="card" href="https://gemini.google.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span class="cname">Gemini</span><span class="cdesc">بحساب جوجل</span></a>
+<a class="card" href="https://grok.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span class="cname">Grok</span><span class="cdesc">محادثة وصور</span></a>
+<a class="card" href="https://www.perplexity.ai/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span class="cname">Perplexity</span><span class="cdesc">بحث بمصادر</span></a>
+<a class="card" href="https://chat.deepseek.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span class="cname">DeepSeek</span><span class="cdesc">محادثة وكود</span></a>
+<a class="card" href="https://copilot.microsoft.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span class="cname">Copilot</span><span class="cdesc">مساعد مايكروسوفت</span></a>
+<a class="card" href="https://notebooklm.google.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h5"/></svg><span class="cname">NotebookLM</span><span class="cdesc">تلخيص مصادرك</span></a>
+<a class="card" href="https://app.leonardo.ai/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg><span class="cname">Leonardo</span><span class="cdesc">صور بحسابك</span></a>
+<a class="card" href="https://www.canva.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg><span class="cname">Canva</span><span class="cdesc">تصميم المصغرات</span></a>
+<a class="card" href="https://suno.com/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="cname">Suno</span><span class="cdesc">مزيكا من وصف</span></a>
+<a class="card" href="https://hyv.me/" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg><span class="cname">Hyv</span><span class="cdesc">مساعد على واتساب وتليجرام</span></a>
+<a class="card" href="https://wa.me/16508702892" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg><span class="cname">Instinct</span><span class="cdesc">مساعدك على واتساب</span></a>
+<button class="card off" type="button" data-goto="None"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span class="cname">Muse (ميتا)</span><span class="cdesc">مش متاح فى مصر</span></button>
+    </div>
+  </main>
+
+  <!-- مساعد -->
+  <main class="tab" id="tab-assistant" hidden>
+    <div class="seg" id="segTools">
+      <button class="segbtn on" data-panel="chat" type="button">محادثة</button>
+      <button class="segbtn" data-panel="image" type="button">صور</button>
+      <button class="segbtn" data-panel="voice" type="button">صوت</button>
+      <button class="segbtn" data-panel="code" type="button">كود</button>
+    </div>
+
+    <div class="panel on" id="panel-chat">
+      <div class="chips" id="writeModes">
+        <button class="chip on" data-mode="chat" type="button">محادثة</button>
+        <button class="chip" data-mode="sum" type="button">تلخيص</button>
+        <button class="chip" data-mode="tr" type="button">ترجمة</button>
+        <button class="chip" data-mode="code" type="button">كود</button>
+      </div>
+      <textarea id="writeInput" rows="5" placeholder="اكتب سؤالك أو النص اللى عايز تلخصه أو تترجمه…"></textarea>
+      <button class="go" id="writeGo" type="button">نفّذ</button>
+      <p class="err" id="writeErr" hidden></p>
+      <pre id="writeOut" hidden></pre>
+      <p class="hint">طلب واحد كل ٤٥ ثانية على الحساب المجانى.</p>
+    </div>
+
+    <div class="panel" id="panel-image">
+      <textarea id="imgInput" rows="3" placeholder="اوصف الصورة: قطة صغيرة على سجادة، إضاءة دافية"></textarea>
+      <button class="go" id="imgGo" type="button">اعمل الصورة</button>
+      <p class="err" id="imgErr" hidden></p>
+      <div id="imgOut" hidden>
+        <img class="out" id="imgEl" alt="الصورة اللى اتولدت">
+        <p style="margin:8px 0 0"><a class="link" id="imgLink" href="#" target="_blank" rel="noreferrer">افتح الصورة واحفظها</a></p>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-voice">
+      <textarea id="ttsInput" rows="4" placeholder="اكتب الكلام هنا وهيتحول لصوت مصرى"></textarea>
+      <div class="chips" id="voices">
+        <button class="chip on" data-voice="ar-EG-SalmaNeural - ar-EG (Female)" type="button">ست (سلمى)</button>
+        <button class="chip" data-voice="ar-EG-ShakirNeural - ar-EG (Male)" type="button">راجل (شاكر)</button>
+      </div>
+      <button class="go" id="ttsGo" type="button">حوّله لصوت</button>
+      <p class="err" id="ttsErr" hidden></p>
+      <audio id="ttsAudio" controls hidden></audio>
+      <label class="filelabel"><input type="file" id="sttFile" accept="audio/*,video/*"><span id="sttName">اختار ملف صوت أو فيديو</span></label>
+      <button class="go" id="sttGo" type="button">فرّغ الكلام</button>
+      <p class="err" id="sttErr" hidden></p>
+      <pre id="sttOut" hidden></pre>
+      <p class="hint">ملف أقل من دقيقتين بيخلص أسرع.</p>
+    </div>
+
+    <div class="panel" id="panel-code">
+      <textarea id="codeInput" rows="5" placeholder="اطلب كود: سكريبت يغير اسم كل الصور فى فولدر"></textarea>
+      <button class="go" id="codeGo" type="button">نفّذ</button>
+      <p class="err" id="codeErr" hidden></p>
+      <pre id="codeOut" hidden></pre>
+    </div>
+  </main>
+
+  <!-- إعدادات -->
+  <main class="tab" id="tab-settings" hidden>
+    <h2 class="label">التحديث</h2>
+    <div class="row">
+      <span class="k">نسخة التطبيق</span>
+      <span class="v"><b id="appVersion">٢</b></span>
+    </div>
+    <div class="row">
+      <button class="chip" id="checkUpdate" type="button">افحص التحديث</button>
+      <span class="hint" id="updateStatus">بيفحص لوحده كل نص ساعة</span>
+    </div>
+    <div class="row">
+      <span class="k">الوضع الغامق</span>
+      <button class="chip" id="themeRow" type="button">بدّل</button>
+    </div>
+
+    <h2 class="label">عن التطبيق</h2>
+    <div class="notecard"><b>الأدوات اللى جوه التطبيق</b>بتشتغل من غير تسجيل: محادثة وتلخيص وترجمة وكود، توليد صور، صوت مصرى، وتفريغ كلام.</div>
+    <div class="notecard" style="margin-top:12px"><b>الأدوات اللى بتفتح فى تاب</b>مفيش ليها API مجانى، فبتفتح فى تاب بحسابك. مفيش أى حاجة بتتخزن هنا.</div>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tabbtn on" data-tab="tools" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>أدوات</span></button>
+    <button class="tabbtn" data-tab="assistant" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span>مساعد</span></button>
+    <button class="tabbtn" data-tab="settings" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>إعدادات</span></button>
+  </nav>
+</div>
+
+<script>
+
+const TEXT_API = 'https://text.pollinations.ai';
+const IMAGE_API = 'https://image.pollinations.ai';
+const TTS_HOST = 'https://innoai-edge-tts-text-to-speech.hf.space';
+const STT_HOST = 'https://hf-audio-whisper-large-v3.hf.space';
+
+const SYSTEMS = {
+  chat: 'أنت مساعد ودود. رد بالمصرى، بإيجاز ووضوح.',
+  sum: 'لخّص النص اللى هيجي في نقاط قصيرة بالمصرى، وخلى أهم فكرة في الأول.',
+  tr: 'ترجم النص. لو عربي حوّله لإنجليزي واضح، ولو إنجليزي حوّله لعربي مصري بسيط. اكتب الترجمة بس من غير شرح.',
+  code: 'أنت مبرمج مساعد. اكتب كود نظيف وشغال، وشرح قصير تحته بالمصرى.'
+};
+
+function $(id){ return document.getElementById(id); }
+function showErr(el, msg){ el.textContent = msg; el.hidden = false; }
+function hideErr(el){ el.hidden = true; el.textContent = ''; }
+
+function parseSse(text){
+  let data, error;
+  for (const raw of text.split('\n')) {
+    if (!raw.startsWith('data: ')) continue;
+    const payload = raw.slice(6).trim();
+    if (!payload || payload === 'null') continue;
+    try {
+      const parsed = JSON.parse(payload);
+      if (Array.isArray(parsed)) data = parsed;
+      else if (parsed && typeof parsed === 'object' && parsed.error) error = String(parsed.error);
+    } catch (e) {}
+  }
+  return { data, error };
+}
+
+async function gradioCall(host, api, data){
+  const post = await fetch(host + '/gradio_api/call' + api, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data })
+  });
+  if (!post.ok) throw new Error('الخدمة ردت بخطأ (' + post.status + ')');
+  const body = await post.json();
+  if (!body || !body.event_id) throw new Error('مفيش رد من الخدمة');
+  const stream = await fetch(host + '/gradio_api/call' + api + '/' + body.event_id);
+  return parseSse(await stream.text());
+}
+
+async function askText(text, mode, errEl, outEl, btn){
+  if (!text.trim()) { showErr(errEl, 'اكتب حاجة الأول'); return; }
+  hideErr(errEl); outEl.hidden = true; btn.disabled = true; btn.textContent = 'بيشتغل…';
+  try {
+    const url = TEXT_API + '/' + encodeURIComponent(text) + '?model=openai-fast&system=' + encodeURIComponent(SYSTEMS[mode]);
+    const res = await fetch(url);
+    const body = await res.text();
+    if (res.status === 402) throw new Error('الحد المجانى: طلب واحد كل ٤٥ ثانية. استنى شوية وجرب تانى.');
+    if (!res.ok) throw new Error('الخدمة ردت بخطأ (' + res.status + ')');
+    outEl.textContent = body.trim(); outEl.hidden = false;
+  } catch (e) {
+    showErr(errEl, e && e.message ? e.message : 'حصل خطأ غير متوقع');
+  } finally {
+    btn.disabled = false; btn.textContent = 'نفّذ';
+  }
+}
+
+// writing
+let writeMode = 'chat';
+$('writeModes').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-mode]'); if (!b) return;
+  writeMode = b.dataset.mode;
+  [...$('writeModes').children].forEach((c) => c.classList.toggle('on', c === b));
+});
+$('writeGo').addEventListener('click', () => askText($('writeInput').value, writeMode, $('writeErr'), $('writeOut'), $('writeGo')));
+$('codeGo').addEventListener('click', () => askText($('codeInput').value, 'code', $('codeErr'), $('codeOut'), $('codeGo')));
+
+// image
+$('imgGo').addEventListener('click', async () => {
+  const btn = $('imgGo'), err = $('imgErr'), out = $('imgOut');
+  const prompt = $('imgInput').value.trim();
+  if (!prompt) { showErr(err, 'اكتب وصف الصورة الأول'); return; }
+  hideErr(err); out.hidden = true; btn.disabled = true; btn.textContent = 'بيرسم… (ممكن ياخد نص دقيقة)';
+  try {
+    const seed = Math.floor(Math.random() * 1000000);
+    const url = IMAGE_API + '/prompt/' + encodeURIComponent(prompt) + '?width=768&height=768&nologo=true&seed=' + seed + '&model=sana';
+    let res = await fetch(url);
+    if (!res.ok) { await new Promise((r) => setTimeout(r, 2500)); res = await fetch(url); }
+    if (!res.ok) throw new Error('الخدمة مزنوقة دلوقتى. استنى دقيقة وجرب تانى.');
+    const blob = await res.blob();
+    $('imgEl').src = URL.createObjectURL(blob);
+    $('imgLink').href = url;
+    out.hidden = false;
+  } catch (e) {
+    showErr(err, e && e.message ? e.message : 'حصل خطأ غير متوقع');
+  } finally {
+    btn.disabled = false; btn.textContent = 'اعمل الصورة';
+  }
+});
+
+// tts
+let voice = 'ar-EG-SalmaNeural - ar-EG (Female)';
+$('voices').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-voice]'); if (!b) return;
+  voice = b.dataset.voice;
+  [...$('voices').children].forEach((c) => c.classList.toggle('on', c === b));
+});
+$('ttsGo').addEventListener('click', async () => {
+  const btn = $('ttsGo'), err = $('ttsErr'), audio = $('ttsAudio');
+  const text = $('ttsInput').value.trim();
+  if (!text) { showErr(err, 'اكتب الكلام اللى عايز تسمعه'); return; }
+  hideErr(err); audio.hidden = true; btn.disabled = true; btn.textContent = 'بيسجل…';
+  try {
+    let result = await gradioCall(TTS_HOST, '/tts_interface', [text, voice, 0, 0]);
+    let file = result.data && result.data[0];
+    if (!file || !file.url) {
+      result = await gradioCall(TTS_HOST, '/tts_interface', [text, voice, 0, 0]);
+      file = result.data && result.data[0];
+    }
+    if (!file || !file.url) throw new Error(result.error || 'الخدمة مردتش، جرب تانى');
+    const blob = await (await fetch(file.url)).blob();
+    audio.src = URL.createObjectURL(blob);
+    audio.hidden = false;
+  } catch (e) {
+    showErr(err, e && e.message ? e.message : 'حصل خطأ غير متوقع');
+  } finally {
+    btn.disabled = false; btn.textContent = 'حوّله لصوت';
+  }
+});
+
+// stt
+$('sttFile').addEventListener('change', (e) => {
+  const f = e.target.files && e.target.files[0];
+  $('sttName').textContent = f ? f.name : 'اختار ملف صوت أو فيديو';
+});
+$('sttGo').addEventListener('click', async () => {
+  const btn = $('sttGo'), err = $('sttErr'), out = $('sttOut');
+  const file = $('sttFile').files && $('sttFile').files[0];
+  if (!file) { showErr(err, 'اختار ملف صوت أو فيديو الأول'); return; }
+  hideErr(err); out.hidden = true; btn.disabled = true; btn.textContent = 'بيفرّغ… ممكن ياخد دقيقة';
+  try {
+    const form = new FormData();
+    form.append('files', file, file.name);
+    const upload = await fetch(STT_HOST + '/gradio_api/upload', { method: 'POST', body: form });
+    if (!upload.ok) throw new Error('الرفع فشل (' + upload.status + ')');
+    const uploaded = await upload.json();
+    const path = Array.isArray(uploaded) ? uploaded[0] : uploaded;
+    const result = await gradioCall(STT_HOST, '/transcribe_1', [{ path: path, meta: { _type: 'gradio.FileData' } }, 'transcribe']);
+    const text = result.data && result.data[0];
+    if (!text) throw new Error(result.error || 'مفيش نص رجع من الخدمة');
+    out.textContent = String(text).trim(); out.hidden = false;
+  } catch (e) {
+    showErr(err, e && e.message ? e.message : 'حصل خطأ غير متوقع');
+  } finally {
+    btn.disabled = false; btn.textContent = 'فرّغ الكلام';
+  }
+});
+
+const updateBar = document.getElementById('updateBar');
+const updateNowBtn = document.getElementById('updateNow');
+const checkUpdateBtn = document.getElementById('checkUpdate');
+const updateStatusEl = document.getElementById('updateStatus');
+
+let swReg = null;
+let lastCheck = 0;
+let reloading = false;
+
+function showUpdateBar(show) {
+  if (updateBar) updateBar.hidden = !show;
+}
+
+function watchRegistration(reg) {
+  swReg = reg;
+  if (reg.waiting && navigator.serviceWorker.controller) showUpdateBar(true);
+  reg.addEventListener('updatefound', () => {
+    const fresh = reg.installing;
+    if (!fresh) return;
+    fresh.addEventListener('statechange', () => {
+      if (fresh.state === 'installed' && navigator.serviceWorker.controller) showUpdateBar(true);
+    });
+  });
+}
+
+function checkForUpdate(manual) {
+  const reg = swReg || (navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration() : null);
+  if (!reg) {
+    if (manual) updateStatusEl.textContent = 'التحديث التلقائى مش مسجل على الجهاز';
+    return Promise.resolve(false);
+  }
+  return Promise.resolve(reg.update ? reg.update() : null)
+    .then(() => new Promise((resolve) => setTimeout(resolve, 1800)))
+    .then(() => (reg.waiting ? true : false))
+    .then((hasNew) => {
+      if (hasNew) showUpdateBar(true);
+      if (manual) updateStatusEl.textContent = hasNew ? 'فيه نسخة جديدة — دوس «حدّث» فى الشريط فوق' : 'إنت على آخر نسخة';
+      return hasNew;
+    })
+    .catch(() => {
+      if (manual) updateStatusEl.textContent = 'الفحص مافيش، جرب تانى بعد شوية';
+      return false;
+    });
+}
+
+function applyUpdate() {
+  if (swReg && swReg.waiting) swReg.waiting.postMessage('SKIP_WAITING');
+  else window.location.reload();
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then((reg) => {
+        watchRegistration(reg);
+        lastCheck = Date.now();
+        checkForUpdate(false);
+        setInterval(() => { lastCheck = Date.now(); checkForUpdate(false); }, 30 * 60 * 1000);
+      })
+      .catch(() => {});
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloading) return;
+    reloading = true;
+    window.location.reload();
+  });
+}
+
+if (updateNowBtn) updateNowBtn.addEventListener('click', () => {
+  updateNowBtn.disabled = true;
+  updateNowBtn.textContent = 'بيحدّث…';
+  applyUpdate();
+});
+
+if (checkUpdateBtn) checkUpdateBtn.addEventListener('click', () => {
+  updateStatusEl.textContent = 'بيفحص…';
+  checkForUpdate(true);
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (Date.now() - lastCheck < 10 * 60 * 1000) return;
+  lastCheck = Date.now();
+  checkForUpdate(false);
+});
+
+</script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var themeRow = document.getElementById('themeRow');
+  var saved = null;
+  try { saved = localStorage.getItem('ahmed-tools-theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+
+  function paintIcon(){
+    var dark = root.getAttribute('data-theme') !== 'light';
+    themeBtn.innerHTML = dark ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0e1011' : '#fafaf9');
+  }
+  function toggleTheme(){
+    var dark = root.getAttribute('data-theme') !== 'light';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    try { localStorage.setItem('ahmed-tools-theme', dark ? 'light' : 'dark'); } catch (e) {}
+    paintIcon();
+  }
+  themeBtn.addEventListener('click', toggleTheme);
+  themeRow.addEventListener('click', toggleTheme);
+  paintIcon();
+
+  var tabs = { tools: document.getElementById('tab-tools'),
+               assistant: document.getElementById('tab-assistant'),
+               settings: document.getElementById('tab-settings') };
+  var navBtns = document.querySelectorAll('.tabbtn');
+  function showTab(name){
+    Object.keys(tabs).forEach(function(k){ tabs[k].hidden = (k !== name); });
+    navBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === name); });
+    window.scrollTo(0, 0);
+  }
+  navBtns.forEach(function(b){
+    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
+  });
+
+  var segBtns = document.querySelectorAll('.segbtn');
+  function showPanel(name){
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'panel-' + name); });
+    segBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-panel') === name); });
+  }
+  segBtns.forEach(function(b){
+    b.addEventListener('click', function(){ showPanel(b.getAttribute('data-panel')); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(card){
+    card.addEventListener('click', function(){
+      var target = card.getAttribute('data-goto');
+      showTab('assistant');
+      showPanel(target);
+    });
+  });
+
+  var search = document.getElementById('toolSearch');
+  search.addEventListener('input', function(){
+    var q = search.value.trim();
+    ['cardsLocal','cardsVideo','cardsAI'].forEach(function(id){
+      var grid = document.getElementById(id);
+      var shown = 0;
+      grid.querySelectorAll('.card').forEach(function(card){
+        var text = card.textContent || '';
+        var hit = !q || text.indexOf(q) !== -1;
+        card.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      });
+      grid.previousElementSibling.style.display = shown ? '' : 'none';
+      grid.style.display = shown ? '' : 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>
