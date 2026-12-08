@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أدوات أحمد</title>
+<meta name="description" content="أدوات ذكاء اصطناعى مجانية فى شاشة واحدة: صور، صوت مصرى، كتابة، كود، وتفريغ كلام.">
+<meta name="theme-color" content="#4d3533">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="أدوات أحمد">
+<style>
+:root{
+  --ink:#3b2a28; --ink-soft:#6b5653; --ink2:rgba(59,42,40,.66);
+  --page:#fbf9f7; --card:#ffffff; --hair:rgba(59,42,40,.10);
+  --mint:#cfe7e1; --mint-ink:#204a43; --muted:#f4efeb;
+  --danger:#c0392b; --radius:18px;
+  --shadow:0 1px 2px rgba(59,42,40,.05), 0 10px 30px -22px rgba(59,42,40,.55);
+  --font:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;
+  padding:0 16px calc(32px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+
+/* app bar */
+.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  margin:0 -16px 18px;padding:12px 16px;background:rgba(251,249,247,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hair)}
+.appbar .mark{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:0 0 auto}
+.appbar .mark svg{display:block}
+.appbar .brand{font-weight:700;font-size:16px;letter-spacing:0}
+.appbar .state{margin-inline-start:auto;font-size:12px;color:var(--mint-ink);background:var(--mint);
+  padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+
+/* hero */
+.hero{padding:6px 2px 4px}
+h1{font-size:27px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.2px}
+.sub{color:var(--ink2);margin:0 0 10px;font-size:14px}
+.intro{color:var(--ink-soft);font-size:15px;margin:0}
+.stats{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:6px 12px;font-size:13px;
+  color:var(--ink-soft);box-shadow:var(--shadow)}
+.stat b{color:var(--ink);font-weight:700}
+
+/* sections */
+section{margin-top:30px}
+.shead{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.shead .ico{width:34px;height:34px;border-radius:11px;background:var(--muted);display:grid;place-items:center;flex:0 0 auto;margin-top:2px}
+.shead .ico svg{display:block}
+.eyebrow{font-size:11px;letter-spacing:.04em;color:var(--ink2);margin:0 0 1px;text-transform:none;font-weight:600}
+h2{font-size:19px;margin:0;font-weight:700;line-height:1.35}
+p.note{color:var(--ink2);font-size:13.5px;margin:2px 0 12px}
+
+/* panels + controls */
+.panel{border:1px solid var(--hair);border-radius:var(--radius);background:var(--card);padding:14px;
+  display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+textarea{width:100%;padding:13px;border:1px solid var(--hair);border-radius:14px;background:var(--page);
+  color:var(--ink);font:inherit;font-size:16px;line-height:1.6;resize:vertical;min-height:52px}
+textarea::placeholder{color:rgba(59,42,40,.42)}
+textarea:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:0 15px;border:1px solid var(--hair);border-radius:999px;background:var(--page);
+  color:var(--ink-soft);font:inherit;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.go{align-self:flex-start;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--ink);
+  color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.go[disabled]{opacity:.55}
+.err{color:var(--danger);font-size:14px;margin:0}
+pre{margin:0;padding:13px;border-radius:14px;background:var(--muted);font:inherit;font-size:15px;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+img.out{width:100%;max-width:560px;height:auto;border-radius:14px;display:block;border:1px solid var(--hair)}
+audio{width:100%}
+a.link{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;text-decoration:none;
+  border-bottom:1px solid var(--hair);padding-bottom:2px}
+.filelabel{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1px dashed rgba(59,42,40,.25);
+  border-radius:14px;cursor:pointer;font-size:15px;color:var(--ink-soft);background:var(--page)}
+.filelabel input{position:absolute;width:1px;height:1px;opacity:0}
+.hint{color:var(--ink2);font-size:12.5px;margin:0}
+
+/* tool cards */
+.tools{display:grid;grid-template-columns:1fr;gap:10px}
+.tool{border:1px solid var(--hair);border-radius:16px;background:var(--card);padding:13px 14px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.tool.faded{background:var(--muted);box-shadow:none}
+.tool .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tool .name{font-size:16.5px;font-weight:700;letter-spacing:-.1px}
+.badge{padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--mint-ink);font-size:11.5px;font-weight:700;white-space:nowrap}
+.badge.na{background:rgba(59,42,40,.08);color:var(--ink2)}
+.tool p{margin:4px 0 9px;color:var(--ink2);font-size:13.5px;line-height:1.6}
+.tool a.link{border:0;padding:0;font-size:14px;color:var(--ink)}
+.tool a.link::after{content:"↗";font-size:13px;opacity:.6}
+
+/* callouts + footer */
+.callout{border-radius:16px;padding:13px 15px;background:var(--card);border:1px solid var(--hair);
+  font-size:13.5px;color:var(--ink-soft);box-shadow:var(--shadow)}
+.callout b{display:block;margin-bottom:3px;color:var(--ink);font-size:14px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);color:var(--ink2);font-size:12.5px}
+@media(min-width:760px){
+  body{max-width:820px;margin:0 auto;padding:0 28px 40px}
+  .appbar{margin:0 -28px 22px;padding:12px 28px}
+  h1{font-size:31px}
+  .tools{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="appbar">
+  <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" fill="#cfe7e1"/><rect x="13" y="4" width="7" height="7" rx="2" fill="#cfe7e1" opacity=".75"/><rect x="4" y="13" width="7" height="7" rx="2" fill="#cfe7e1" opacity=".75"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#cfe7e1"/></svg></span>
+  <span class="brand">أدوات أحمد</span>
+  <span class="state">شغال أوفلاين</span>
+</div>
+<div class="hero"><h1>كل الأدوات المجانية فى شاشة واحدة</h1>
+<p class="sub">٤ أدوات بتشتغل جوه الصفحة</p>
+<p class="intro">صور، صوت مصرى، كتابة، كود، تفريغ كلام — من غير تسجيل ولا فلوس. وفيديو وأدوات كبيرة بيفتحوا فى تاب بحسابك.</p>
+<div class="stats"><span class="stat"><b>٤</b> أدوات جوه الصفحة</span><span class="stat"><b>١٧</b> أداة بتاب خارجى</span><span class="stat">بدون تسجيل ولا فلوس</span></div>
+</div>
+
+<section>
+  <div class="shead"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b2a28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><div><p class="eyebrow">بيشتغل جوه الصفحة</p><h2>اكتب واسأل</h2></div></div>
+  <p class="note">محادثة وتلخيص وترجمة عربي/إنجليزي. الحد المجانى طلب واحد كل ٤٥ ثانية.</p>
+  <div class="panel">
+    <div class="chips" id="writeModes">
+      <button class="chip on" data-mode="chat" type="button">محادثة</button>
+      <button class="chip" data-mode="sum" type="button">تلخيص</button>
+      <button class="chip" data-mode="tr" type="button">ترجمة</button>
+      <button class="chip" data-mode="code" type="button">كود</button>
+    </div>
+    <textarea id="writeInput" rows="4" placeholder="اكتب سؤالك أو النص اللى عايز تلخصه أو تترجمه…"></textarea>
+    <button class="go" id="writeGo" type="button">نفّذ</button>
+    <p class="err" id="writeErr" hidden></p>
+    <pre id="writeOut" hidden></pre>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b2a28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></span><div><p class="eyebrow">بيشتغل جوه الصفحة</p><h2>صور</h2></div></div>
+  <p class="note">توليد صور من وصف مكتوب، بمقاس ٧٦٨×٧٦٨.</p>
+  <div class="panel">
+    <textarea id="imgInput" rows="3" placeholder="اوصف الصورة: مثال قطة صغيرة على سجادة، إضاءة دافية، تفاصيل واضحة"></textarea>
+    <button class="go" id="imgGo" type="button">اعمل الصورة</button>
+    <p class="err" id="imgErr" hidden></p>
+    <div id="imgOut" hidden>
+      <img class="out" id="imgEl" alt="الصورة اللى اتولدت">
+      <p style="margin:8px 0 0"><a class="link" id="imgLink" href="#" target="_blank" rel="noreferrer">افتح الصورة بحجمها الكامل واحفظها</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b2a28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><div><p class="eyebrow">بيشتغل جوه الصفحة</p><h2>صوت مصرى</h2></div></div>
+  <p class="note">أى كلام مكتوب يتحول لصوت مصرى حقيقى، وتقدر تفرّغ أى ملف صوت أو فيديو لنص.</p>
+  <div class="panel">
+    <textarea id="ttsInput" rows="4" placeholder="اكتب الكلام هنا وهيتحول لصوت مصرى"></textarea>
+    <div class="chips" id="voices">
+      <button class="chip on" data-voice="ar-EG-SalmaNeural - ar-EG (Female)" type="button">ست (سلمى)</button>
+      <button class="chip" data-voice="ar-EG-ShakirNeural - ar-EG (Male)" type="button">راجل (شاكر)</button>
+    </div>
+    <button class="go" id="ttsGo" type="button">حوّله لصوت</button>
+    <p class="err" id="ttsErr" hidden></p>
+    <audio id="ttsAudio" controls hidden></audio>
+  </div>
+  <div class="panel" style="margin-top:10px">
+    <label class="filelabel"><input type="file" id="sttFile" accept="audio/*,video/*"><span id="sttName">اختار ملف صوت أو فيديو</span></label>
+    <p class="hint">ملف صغير (أقل من دقيقتين) بيخلص أسرع.</p>
+    <button class="go" id="sttGo" type="button">فرّغ الكلام</button>
+    <p class="err" id="sttErr" hidden></p>
+    <pre id="sttOut" hidden></pre>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b2a28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></span><div><p class="eyebrow">بيشتغل جوه الصفحة</p><h2>كود</h2></div></div>
+  <p class="note">نفس المحادثة بس بترد عليك كمبرمج، والكود بيطلع منسق.</p>
+  <div class="panel">
+    <textarea id="codeInput" rows="4" placeholder="اطلب كود: مثال اعمل لى سكريبت يغير اسم كل الصور فى فولدر"></textarea>
+    <button class="go" id="codeGo" type="button">نفّذ</button>
+    <p class="err" id="codeErr" hidden></p>
+    <pre id="codeOut" hidden></pre>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b2a28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 5-3v9l-5-3Z"/></svg></span><div><p class="eyebrow">بيفتح فى تاب</p><h2>فيديو</h2></div></div>
+  <p class="note">مفيش أداة فيديو مجانية بتدى API شغال بلا مفتاح، فالتوليد هنا بيفتح فى تاب بحسابك والرصيد المجانى بيتجدد يوميًا. اللى شغال جوه الصفحة من الفيديو: تفريغ صوت الفيديو لنص (فى قسم الصوت فوق).</p>
+  <div class="tools">
+    <div class="tool"><div class="head"><span class="name">Google Flow</span><span class="badge">بيفتح فى تاب</span></div><p>فيديوهات Veo من وصف أو صورة، برصيد مجانى يومى على حساب جوجل.</p><a class="link" href="https://labs.google/flow" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Kling AI</span><span class="badge">بيفتح فى تاب</span></div><p>فيديو من صورة أو وصف. فيه رصيد مجانى يومى بيتجدد.</p><a class="link" href="https://klingai.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Hailuo AI</span><span class="badge">بيفتح فى تاب</span></div><p>فيديوهات قصيرة من صورة، رصيد مجانى يومى.</p><a class="link" href="https://hailuoai.video/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Pika</span><span class="badge">بيفتح فى تاب</span></div><p>تحريك صورة أو وصف لفيديو قصير، بحصة مجانية.</p><a class="link" href="https://pika.art/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">CapCut</span><span class="badge">بيفتح فى تاب</span></div><p>قص وتركيب الفيديو، وترجمة تلقائية بالعربى. النسخة المجانية كافية للمونتاج.</p><a class="link" href="https://www.capcut.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b2a28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><div><p class="eyebrow">بيفتح فى تاب</p><h2>أدوات بحسابك</h2></div></div>
+  <p class="note">دى مابتديهاش API مجانى، فبتفتح فى تاب جوه المتصفح بحسابك.</p>
+  <div class="tools">
+    <div class="tool"><div class="head"><span class="name">ChatGPT</span><span class="badge">بيفتح فى تاب</span></div><p>النسخة المجانية بحسابك. مفيش API مجانى عند OpenAI.</p><a class="link" href="https://chatgpt.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Claude</span><span class="badge">بيفتح فى تاب</span></div><p>النسخة المجانية بحسابك. مفيش API مجانى عند Anthropic.</p><a class="link" href="https://claude.ai/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Gemini</span><span class="badge">بيفتح فى تاب</span></div><p>النسخة المجانية بحساب القناة.</p><a class="link" href="https://gemini.google.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Grok</span><span class="badge">بيفتح فى تاب</span></div><p>نسخة مجانية بحسابك، وكمان توليد صور.</p><a class="link" href="https://grok.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Perplexity</span><span class="badge">بيفتح فى تاب</span></div><p>بحث بإجابات ومصادر. مفيد للبحث قبل كتابة سكريبت.</p><a class="link" href="https://www.perplexity.ai/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">DeepSeek</span><span class="badge">بيفتح فى تاب</span></div><p>محادثة مجانية، قوية فى الكود والرياضة.</p><a class="link" href="https://chat.deepseek.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Copilot</span><span class="badge">بيفتح فى تاب</span></div><p>مساعد مايكروسوفت المجانى بحسابك.</p><a class="link" href="https://copilot.microsoft.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Suno</span><span class="badge">بيفتح فى تاب</span></div><p>مزيكا وأغانى من وصف. رصيد مجانى يومى.</p><a class="link" href="https://suno.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Canva</span><span class="badge">بيفتح فى تاب</span></div><p>تصميم صور المصغرة والبانرات، فيه قوالب يوتيوب جاهزة.</p><a class="link" href="https://www.canva.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">NotebookLM</span><span class="badge">بيفتح فى تاب</span></div><p>ارفع مصادرك وهو يلخص ويعمل أسئلة وأفكار فيديوهات.</p><a class="link" href="https://notebooklm.google.com/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Leonardo</span><span class="badge">بيفتح فى تاب</span></div><p>صور بحسابك المجانى. الحقوق التجارية مش مضمونة فى الطبقة المجانية.</p><a class="link" href="https://app.leonardo.ai/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Hyv</span><span class="badge">بيفتح فى تاب</span></div><p>مساعد شخصى على واتساب وتليجرام. مفيش API مجانى، فبيفتح فى تاب.</p><a class="link" href="https://hyv.me/" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool"><div class="head"><span class="name">Instinct</span><span class="badge">بيفتح فى تاب</span></div><p>مساعدك على واتساب. اطلب منه يشغّل أى أداة هنا بدل ما تعملها بنفسك.</p><a class="link" href="https://wa.me/16508702892" target="_blank" rel="noreferrer">افتحه</a></div>
+    <div class="tool faded"><div class="head"><span class="name">Muse (ميتا)</span><span class="badge na">مش متاح فى مصر</span></div><p>وكيل ميتا. مش متاح فى مصر، وفتحه بتغيير الموقع بيخالف شروطه.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b2a28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><div><p class="eyebrow">قبل ما تعتمد عليه</p><h2>الحدود الحقيقية</h2></div></div>
+  <div class="callout"><b>الفيديو</b>مفيش API فيديو مجانى بلا مفتاح، فالتوليد كله فى تاب بحسابك (Flow وKling وHailuo وPika) والمونتاج فى CapCut. اللى شغال جوه الصفحة من الفيديو: تفريغ الصوت لنص.</div>
+  <div class="callout" style="margin-top:10px"><b>الحدود الحقيقية</b>الكتابة: طلب واحد كل ٤٥ ثانية. الصور: ممكن ترفض لو طلبت كتير ورا بعض. الصوت: أحيانًا بيرفض أول مرة وبيشتغل من تانى محاولة.</div>
+</section>
+
+<footer>الأدوات اللى بتشتغل جوه الصفحة اتجربت نداءات حقيقية. الصفحة مش بتخزن حاجة ومابتشوفش كلمات السر.</footer>
+
+<script>
+const TEXT_API = 'https://text.pollinations.ai';
+const IMAGE_API = 'https://image.pollinations.ai';
+const TTS_HOST = 'https://innoai-edge-tts-text-to-speech.hf.space';
+const STT_HOST = 'https://hf-audio-whisper-large-v3.hf.space';
+
+const SYSTEMS = {
+  chat: 'أنت مساعد ودود. رد بالمصرى، بإيجاز ووضوح.',
+  sum: 'لخّص النص اللى هيجي في نقاط قصيرة بالمصرى، وخلى أهم فكرة في الأول.',
+  tr: 'ترجم النص. لو عربي حوّله لإنجليزي واضح، ولو إنجليزي حوّله لعربي مصري بسيط. اكتب الترجمة بس من غير شرح.',
+  code: 'أنت مبرمج مساعد. اكتب كود نظيف وشغال، وشرح قصير تحته بالمصرى.'
+};
+
+function $(id){ return document.getElementById(id); }
+function showErr(el, msg){ el.textContent = msg; el.hidden = false; }
+function hideErr(el){ el.hidden = true; el.textContent = ''; }
+
+function parseSse(text){
+  let data, error;
+  for (const raw of text.split('\n')) {
+    if (!raw.startsWith('data: ')) continue;
+    const payload = raw.slice(6).trim();
+    if (!payload || payload === 'null') continue;
+    try {
+      const parsed = JSON.parse(payload);
+      if (Array.isArray(parsed)) data = parsed;
+      else if (parsed && typeof parsed === 'object' && parsed.error) error = String(parsed.error);
+    } catch (e) {}
+  }
+  return { data, error };
+}
+
+async function gradioCall(host, api, data){
+  const post = await fetch(host + '/gradio_api/call' + api, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data })
+  });
+  if (!post.ok) throw new Error('الخدمة ردت بخطأ (' + post.status + ')');
+  const body = await post.json();
+  if (!body || !body.event_id) throw new Error('مفيش رد من الخدمة');
+  const stream = await fetch(host + '/gradio_api/call' + api + '/' + body.event_id);
+  return parseSse(await stream.text());
+}
+
+async function askText(text, mode, errEl, outEl, btn){
+  if (!text.trim()) { showErr(errEl, 'اكتب حاجة الأول'); return; }
+  hideErr(errEl); outEl.hidden = true; btn.disabled = true; btn.textContent = 'بيشتغل…';
+  try {
+    const url = TEXT_API + '/' + encodeURIComponent(text) + '?model=openai-fast&system=' + encodeURIComponent(SYSTEMS[mode]);
+    const res = await fetch(url);
+    const body = await res.text();
+    if (res.status === 402) throw new Error('الحد المجانى: طلب واحد كل ٤٥ ثانية. استنى شوية وجرب تانى.');
+    if (!res.ok) throw new Error('الخدمة ردت بخطأ (' + res.status + ')');
+    outEl.textContent = body.trim(); outEl.hidden = false;
+  } catch (e) {
+    showErr(errEl, e && e.message ? e.message : 'حصل خطأ غير متوقع');
+  } finally {
+    btn.disabled = false; btn.textContent = 'نفّذ';
+  }
+}
+
+// writing
+let writeMode = 'chat';
+$('writeModes').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-mode]'); if (!b) return;
+  writeMode = b.dataset.mode;
+  [...$('writeModes').children].forEach((c) => c.classList.toggle('on', c === b));
+});
+$('writeGo').addEventListener('click', () => askText($('writeInput').value, writeMode, $('writeErr'), $('writeOut'), $('writeGo')));
+$('codeGo').addEventListener('click', () => askText($('codeInput').value, 'code', $('codeErr'), $('codeOut'), $('codeGo')));
+
+// image
+$('imgGo').addEventListener('click', async () => {
+  const btn = $('imgGo'), err = $('imgErr'), out = $('imgOut');
+  const prompt = $('imgInput').value.trim();
+  if (!prompt) { showErr(err, 'اكتب وصف الصورة الأول'); return; }
+  hideErr(err); out.hidden = true; btn.disabled = true; btn.textContent = 'بيرسم… (ممكن ياخد نص دقيقة)';
+  try {
+    const seed = Math.floor(Math.random() * 1000000);
+    const url = IMAGE_API + '/prompt/' + encodeURIComponent(prompt) + '?width=768&height=768&nologo=true&seed=' + seed + '&model=sana';
+    let res = await fetch(url);
+    if (!res.ok) { await new Promise((r) => setTimeout(r, 2500)); res = await fetch(url); }
+    if (!res.ok) throw new Error('الخدمة مزنوقة دلوقتى. استنى دقيقة وجرب تانى.');
+    const blob = await res.blob();
+    $('imgEl').src = URL.createObjectURL(blob);
+    $('imgLink').href = url;
+    out.hidden = false;
+  } catch (e) {
+    showErr(err, e && e.message ? e.message : 'حصل خطأ غير متوقع');
+  } finally {
+    btn.disabled = false; btn.textContent = 'اعمل الصورة';
+  }
+});
+
+// tts
+let voice = 'ar-EG-SalmaNeural - ar-EG (Female)';
+$('voices').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-voice]'); if (!b) return;
+  voice = b.dataset.voice;
+  [...$('voices').children].forEach((c) => c.classList.toggle('on', c === b));
+});
+$('ttsGo').addEventListener('click', async () => {
+  const btn = $('ttsGo'), err = $('ttsErr'), audio = $('ttsAudio');
+  const text = $('ttsInput').value.trim();
+  if (!text) { showErr(err, 'اكتب الكلام اللى عايز تسمعه'); return; }
+  hideErr(err); audio.hidden = true; btn.disabled = true; btn.textContent = 'بيسجل…';
+  try {
+    let result = await gradioCall(TTS_HOST, '/tts_interface', [text, voice, 0, 0]);
+    let file = result.data && result.data[0];
+    if (!file || !file.url) {
+      result = await gradioCall(TTS_HOST, '/tts_interface', [text, voice, 0, 0]);
+      file = result.data && result.data[0];
+    }
+    if (!file || !file.url) throw new Error(result.error || 'الخدمة مردتش، جرب تانى');
+    const blob = await (await fetch(file.url)).blob();
+    audio.src = URL.createObjectURL(blob);
+    audio.hidden = false;
+  } catch (e) {
+    showErr(err, e && e.message ? e.message : 'حصل خطأ غير متوقع');
+  } finally {
+    btn.disabled = false; btn.textContent = 'حوّله لصوت';
+  }
+});
+
+// stt
+$('sttFile').addEventListener('change', (e) => {
+  const f = e.target.files && e.target.files[0];
+  $('sttName').textContent = f ? f.name : 'اختار ملف صوت أو فيديو';
+});
+$('sttGo').addEventListener('click', async () => {
+  const btn = $('sttGo'), err = $('sttErr'), out = $('sttOut');
+  const file = $('sttFile').files && $('sttFile').files[0];
+  if (!file) { showErr(err, 'اختار ملف صوت أو فيديو الأول'); return; }
+  hideErr(err); out.hidden = true; btn.disabled = true; btn.textContent = 'بيفرّغ… ممكن ياخد دقيقة';
+  try {
+    const form = new FormData();
+    form.append('files', file, file.name);
+    const upload = await fetch(STT_HOST + '/gradio_api/upload', { method: 'POST', body: form });
+    if (!upload.ok) throw new Error('الرفع فشل (' + upload.status + ')');
+    const uploaded = await upload.json();
+    const path = Array.isArray(uploaded) ? uploaded[0] : uploaded;
+    const result = await gradioCall(STT_HOST, '/transcribe_1', [{ path: path, meta: { _type: 'gradio.FileData' } }, 'transcribe']);
+    const text = result.data && result.data[0];
+    if (!text) throw new Error(result.error || 'مفيش نص رجع من الخدمة');
+    out.textContent = String(text).trim(); out.hidden = false;
+  } catch (e) {
+    showErr(err, e && e.message ? e.message : 'حصل خطأ غير متوقع');
+  } finally {
+    btn.disabled = false; btn.textContent = 'فرّغ الكلام';
+  }
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
