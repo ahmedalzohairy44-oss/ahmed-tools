@@ -330,7 +330,7 @@ const SYSTEMS = {
 };
 
 function $(id){ return document.getElementById(id); }
-function showErr(el, msg){ el.textContent = msg; el.hidden = false; }
+function showErr(el, msg){ if (/failed to fetch|networkerror|load failed|network request failed/i.test(String(msg))) msg = (navigator.onLine === false) ? 'مفيش إنترنت دلوقتى. اتأكد من الاتصال وجرب تانى.' : 'مقدرتش أوصل للخدمة دلوقتى. جرب تانى بعد شوية.'; el.textContent = msg; el.hidden = false; }
 function hideErr(el){ el.hidden = true; el.textContent = ''; }
 
 function parseSse(text){
@@ -948,7 +948,7 @@ document.addEventListener('visibilitychange', () => {
         if (window.__renderHistory) window.__renderHistory();
       } catch (e) {}
     } catch (e) {
-      err.textContent = e && e.message ? e.message : 'حصل خطأ غير متوقع';
+      showErr(err, e && e.message ? e.message : 'حصل خطأ غير متوقع'); return;
       err.hidden = false;
     } finally {
       btn.disabled = false; btn.textContent = 'ولّد';
