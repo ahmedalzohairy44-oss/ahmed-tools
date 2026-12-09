@@ -31,6 +31,25 @@ ol{margin:0;padding-inline-start:22px}
 ol li{margin:6px 0}
 .note{background:#fff8e1;border:1px solid #f0d98a;border-radius:14px;padding:12px 16px;font-size:15px;margin:14px 0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-inline-end:6px}
+
+.ios{border:2px solid var(--acc)}
+.warn{background:#fdecea;border:1px solid #f1b0a8;border-radius:14px;padding:12px 16px;font-size:15px;margin:12px 0}
+.warn button{margin-top:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--acc);background:#fff;color:var(--acc);font:inherit;font-weight:700}
+.step{display:flex;gap:14px;align-items:flex-start;margin:16px 0}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center}
+.step p{margin:0 0 8px;font-size:16px}
+.mock{background:#f2f2f7;border:1px solid var(--line);border-radius:16px;padding:12px;direction:rtl;font-size:14px;max-width:300px}
+.bar{display:flex;justify-content:space-around;align-items:center;background:#fff;border-radius:14px;padding:10px 6px;color:#8a8a90}
+.bar .ic{width:26px;height:26px}
+.hl{outline:3px solid #ff9f0a;outline-offset:3px;border-radius:8px;color:#007aff}
+.row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;margin:6px 0;color:#1c1c1e}
+.row.hl{color:#1c1c1e}
+.sheetgrip{width:40px;height:5px;border-radius:3px;background:#c7c7cc;margin:0 auto 10px}
+.dlg{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600}
+.dlg .addb{color:#007aff}
+.app{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px}
+.app img{width:44px;height:44px;border-radius:10px}
+.pulse{display:inline-block;padding:2px 12px;border-radius:8px}
 footer{text-align:center;color:var(--mut);font-size:13px;margin-top:36px}
 </style>
 </head>
@@ -75,13 +94,17 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:36px}
 <li>دوس على القايمة (٣ نقط) ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
 </ol></div>
 </div>
-<div class="card" id="stepsIos"><b>آيفون</b>
-<ol>
-<li>افتح <a href="./">رابط التطبيق</a> فى Safari (مش Chrome).</li>
-<li>دوس على زرار المشاركة (المربع والسهم).</li>
-<li>اختار «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li>
-</ol></div>
-
+<div class="card ios" id="stepsIos">
+<b>تثبيته على الآيفون (من Safari بس)</b>
+<div class="warn" id="inapp" hidden>الرابط ده مفتوح جوه تطبيق تانى أو متصفح غير Safari. افتحه فى <b>Safari</b> علشان التثبيت يشتغل: انسخ الرابط والصقه فى Safari.<br><button type="button" id="copyLink">انسخ الرابط</button></div>
+<div class="step"><div class="num">١</div><div><p>افتح الرابط فى <b>Safari</b> (مش جوه واتساب أو فيسبوك أو إنستجرام). دوس على زرار <b>المشاركة</b> اللى تحت.</p>
+<div class="mock"><div class="bar"><span class="ic"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span class="hl ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span><span class="ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span></div></div></div></div>
+<div class="step"><div class="num">٢</div><div><p>اسحب القايمة لتحت واختار <b>إضافة إلى الشاشة الرئيسية</b>.</p>
+<div class="mock"><div class="sheetgrip"></div><div class="row"><span>نسخ</span></div><div class="row hl"><span>إضافة إلى الشاشة الرئيسية</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div><div class="row"><span>بحث فى الصفحة</span></div></div></div></div>
+<div class="step"><div class="num">٣</div><div><p>هيظهر اسم <b>يُبدِع</b> والأيقونة. دوس <b>إضافة</b> فوق.</p>
+<div class="mock"><div class="dlg"><span>إلغاء</span><span>إضافة إلى الشاشة الرئيسية</span><span class="addb pulse hl">إضافة</span></div><div class="app"><img src="icon-192.png" alt=""><div><b>يُبدِع</b><div style="color:#8a8a90;font-size:12px">ahmedalzohairy44-oss.github.io</div></div></div></div></div></div>
+<div class="step"><div class="num">٤</div><div><p>خلاص. هتلاقى أيقونة يُبدِع على الشاشة الرئيسية، وبتفتح بشاشة كاملة زى أى تطبيق.</p></div></div>
+</div>
 <div class="note"><span class="dot"></span>لازم تعرف: الملف مش منشور على Google Play، علشان كده أندرويد هيظهر تحذير مصدر غير معروف وده طبيعى. الملف موقّع ومجانى. الصور بحد مجانى: صورة كل ٤٥ ثانية.</div>
 
 <a class="btn sec" href="./">افتح التطبيق دلوقتى من المتصفح</a>
@@ -90,23 +113,32 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:36px}
 <script>
 (function(){
 var ua = navigator.userAgent || '';
-var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-var apk = document.getElementById('apkBtn'), pwa = document.getElementById('pwaBtn'), hint = document.getElementById('hint');
+var q = location.search; var ios = /[?&]ios=1/.test(q) || /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var apk = document.getElementById('apkBtn'), pwa = document.getElementById('pwaBtn'), hint = document.getElementById('hint'), guide = document.getElementById('stepsIos');
 if (ios) {
   apk.hidden = true;
   document.getElementById('stepsAndroid').hidden = true;
-  pwa.textContent = 'ثبّت على الآيفون: الخطوات تحت';
-  pwa.onclick = function(){ document.getElementById('stepsIos').scrollIntoView({behavior:'smooth'}); };
+  pwa.className = 'btn pri';
+  pwa.textContent = 'ثبّته على الأيفون';
+  guide.hidden = true;
+  pwa.onclick = function(){ guide.hidden = false; guide.scrollIntoView({behavior:'smooth', block:'start'}); };
   hint.textContent = 'ملف APK لأندرويد بس. على الآيفون التثبيت من Safari وبياخد ١٠ ثوانى.';
-} else {
-  document.getElementById('stepsIos').hidden = !/Macintosh|Windows/.test(ua) ? true : false;
-  var deferred = null;
-  pwa.onclick = function(){
-    if (deferred) { deferred.prompt(); deferred = null; } else { location.href = './'; }
+  var inapp = /[?&]inapp=1/.test(q) || /FBAN|FBAV|Instagram|WhatsApp|Snapchat|TikTok|Twitter|Line\/|GSA|CriOS|FxiOS|EdgiOS|MicroMessenger/i.test(ua) || !/Safari/i.test(ua);
+  if (inapp) {
+    document.getElementById('inapp').hidden = false;
+    var w = document.createElement('div'); w.className = 'warn'; w.innerHTML = 'مهم: افتح الصفحة دى فى <b>Safari</b> علشان تقدر تثبّته.';
+    hint.parentNode.insertBefore(w, hint);
+  }
+  document.getElementById('copyLink').onclick = function(){
+    var b = this, url = location.href.split('#')[0];
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ b.textContent = 'اتنسخ'; }, function(){ prompt('انسخ الرابط', url); });
   };
+} else {
+  guide.hidden = /Android/i.test(ua);
+  var deferred = null;
+  pwa.onclick = function(){ if (deferred) { deferred.prompt(); deferred = null; } else { location.href = './'; } };
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
 }
-if ('serviceWorker' in navigator) { /* app registers its own worker */ }
 })();
 </script>
 </body>
