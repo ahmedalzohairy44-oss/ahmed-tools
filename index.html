@@ -460,7 +460,12 @@ $('imgGo').addEventListener('click', async () => {
   hideErr(err); out.hidden = true; btn.disabled = true; btn.textContent = 'بيرسم… (ممكن ياخد نص دقيقة)';
   try {
     const seed = Math.floor(Math.random() * 1000000);
-    const url = IMAGE_API + '/prompt/' + encodeURIComponent(prompt) + '?width=768&height=768&nologo=true&seed=' + seed;
+    let enPrompt = prompt;
+    try {
+      const t = await window.__streamAI('حوّل وصف الصورة ده لإنجليزى قصير مناسب لتوليد صورة. اكتب الوصف الإنجليزى بس من غير أى كلام تانى.', prompt, () => {}, () => {});
+      if (t && t.trim()) enPrompt = t.trim().replace(/^["'«]|["'»]$/g, '').slice(0, 300);
+    } catch (e) {}
+    const url = IMAGE_API + '/prompt/' + encodeURIComponent(enPrompt) + '?width=768&height=768&nologo=true&seed=' + seed;
     let res = await fetch(url);
     if (res.status === 402) {
       let wait = 45;
