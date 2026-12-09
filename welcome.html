@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يُبدِع | حمّل التطبيق</title>
+<meta name="description" content="يُبدِع: أدوات ذكاء اصطناعى مجانية فى شاشة واحدة. صور، صوت مصرى، كتابة، كود، وتفريغ كلام. من غير تسجيل.">
+<meta name="theme-color" content="#143b34">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1c2321;--mut:#5b6663;--acc:#204a43;--gold:#ffc94d;--line:rgba(0,0,0,.1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+.w{max-width:560px;margin:0 auto;padding:0 18px 48px}
+.hero{text-align:center;padding:36px 0 18px}
+.hero img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(20,59,52,.28)}
+h1{font-size:40px;margin:14px 0 4px;line-height:1.2}
+.tag{font-size:18px;color:var(--mut);margin:0 0 20px}
+.btn{display:block;width:100%;padding:15px 18px;border-radius:14px;border:0;font:inherit;font-size:18px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;margin:10px 0}
+.pri{background:var(--acc);color:#fff}
+.sec{background:var(--card);color:var(--acc);border:1.5px solid var(--acc)}
+.small{font-size:14px;color:var(--mut);text-align:center;margin:4px 0 0}
+h2{font-size:22px;margin:36px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0}
+.card b{display:block;font-size:17px}
+.card span{color:var(--mut);font-size:15px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.shots img{height:360px;width:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:center;flex:none;background:#fff}
+ol{margin:0;padding-inline-start:22px}
+ol li{margin:6px 0}
+.note{background:#fff8e1;border:1px solid #f0d98a;border-radius:14px;padding:12px 16px;font-size:15px;margin:14px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-inline-end:6px}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hero">
+<img src="icon-512.png" alt="يُبدِع">
+<h1>يُبدِع</h1>
+<p class="tag">أدوات ذكاء اصطناعى مجانية فى شاشة واحدة</p>
+<a class="btn pri" id="apkBtn" href="https://github.com/ahmedalzohairy44-oss/ahmed-tools/releases/download/v1.0.0/yubdi.apk">حمّل التطبيق لأندرويد (APK)</a>
+<button class="btn sec" id="pwaBtn" type="button">ثبّت من المتصفح</button>
+<p class="small" id="hint">مجانى بالكامل. من غير تسجيل ولا حساب. حجم الملف 1.2 ميجا.</p>
+</div>
+
+<h2>التطبيق بيعمل إيه</h2>
+<div class="card"><b>محادثة وكتابة</b><span>اسأل، لخّص، ترجم، واكتب رسائل بالمصرى.</span></div>
+<div class="card"><b>صور</b><span>اوصف الصورة بالعربى والتطبيق يرسمها.</span></div>
+<div class="card"><b>صوت مصرى</b><span>حوّل أى كلام لصوت مصرى (ست أو راجل)، وفرّغ أى ملف صوت لنص.</span></div>
+<div class="card"><b>كود</b><span>اطلب كود واتشرحه.</span></div>
+<div class="card"><b>مولّد للقنوات</b><span>أفكار حلقات وعناوين ووصف وهاشتاجات وتامبنيل.</span></div>
+<div class="card"><b>سجل ونتائج محفوظة</b><span>آخر نتايجك محفوظة على موبايلك لوحدك.</span></div>
+
+<h2>شكل التطبيق</h2>
+<div class="shots">
+<img src="shots/shot1.jpg" alt="الشاشة الرئيسية" loading="lazy">
+<img src="shots/shot2.jpg" alt="محادثة" loading="lazy">
+<img src="shots/shot3.jpg" alt="مولّد القنوات" loading="lazy">
+</div>
+
+<h2>طريقة التثبيت</h2>
+<div id="stepsAndroid">
+<div class="card"><b>أندرويد (ملف APK)</b>
+<ol>
+<li>دوس على زرار «حمّل التطبيق لأندرويد» وانتظر التحميل.</li>
+<li>افتح الملف yubdi.apk من الإشعارات أو من مجلد التنزيلات.</li>
+<li>لو الموبايل قالك «التثبيت من مصادر غير معروفة»، دوس «الإعدادات» واسمح للمتصفح بالتثبيت، وارجع.</li>
+<li>دوس «تثبيت». لو ظهرت رسالة Play Protect، اختار «تثبيت على أى حال».</li>
+</ol></div>
+<div class="card"><b>أندرويد (من غير ملف، من Chrome)</b>
+<ol>
+<li>افتح <a href="./">التطبيق</a> فى Chrome.</li>
+<li>دوس على القايمة (٣ نقط) ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+</ol></div>
+</div>
+<div class="card" id="stepsIos"><b>آيفون</b>
+<ol>
+<li>افتح <a href="./">رابط التطبيق</a> فى Safari (مش Chrome).</li>
+<li>دوس على زرار المشاركة (المربع والسهم).</li>
+<li>اختار «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li>
+</ol></div>
+
+<div class="note"><span class="dot"></span>لازم تعرف: الملف مش منشور على Google Play، علشان كده أندرويد هيظهر تحذير مصدر غير معروف وده طبيعى. الملف موقّع ومجانى. الصور بحد مجانى: صورة كل ٤٥ ثانية.</div>
+
+<a class="btn sec" href="./">افتح التطبيق دلوقتى من المتصفح</a>
+<footer>يُبدِع</footer>
+</div>
+<script>
+(function(){
+var ua = navigator.userAgent || '';
+var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var apk = document.getElementById('apkBtn'), pwa = document.getElementById('pwaBtn'), hint = document.getElementById('hint');
+if (ios) {
+  apk.hidden = true;
+  document.getElementById('stepsAndroid').hidden = true;
+  pwa.textContent = 'ثبّت على الآيفون: الخطوات تحت';
+  pwa.onclick = function(){ document.getElementById('stepsIos').scrollIntoView({behavior:'smooth'}); };
+  hint.textContent = 'ملف APK لأندرويد بس. على الآيفون التثبيت من Safari وبياخد ١٠ ثوانى.';
+} else {
+  document.getElementById('stepsIos').hidden = !/Macintosh|Windows/.test(ua) ? true : false;
+  var deferred = null;
+  pwa.onclick = function(){
+    if (deferred) { deferred.prompt(); deferred = null; } else { location.href = './'; }
+  };
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
+}
+if ('serviceWorker' in navigator) { /* app registers its own worker */ }
+})();
+</script>
+</body>
+</html>
