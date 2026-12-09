@@ -1,4 +1,4 @@
-const CACHE = 'ahmed-tools-v4';
+const CACHE = 'ahmed-tools-v5';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
