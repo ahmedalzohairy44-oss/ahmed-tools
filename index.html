@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lumo</title>
+<title>يُبدِع</title>
 <meta name="description" content="أدوات ذكاء اصطناعى مجانية فى شاشة واحدة: صور، صوت مصرى، كتابة، كود، وتفريغ كلام.">
 <meta name="theme-color" content="#f7f7f5">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Lumo">
+<meta name="apple-mobile-web-app-title" content="يُبدِع">
 <style>
 :root{
   --bg:#0e1011; --surface:#16191b; --surface2:#1c2022; --text:#eceff1; --muted:#98a1a6;
@@ -132,7 +132,7 @@ html[data-theme="light"] .tabbtn.on{color:var(--accent)}
   </div>
 
   <header class="topbar">
-    <h1>Lumo<span class="ldot"></span></h1>
+    <h1>يُبدِع</h1>
     <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل الوضع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg></button>
   </header>
 
@@ -804,7 +804,7 @@ document.addEventListener('visibilitychange', () => {
     var body = (label ? label + '\n' : '') + (text || '') + (url ? '\n' + url : '');
     body = body.slice(0, 1500);
     if (navigator.share) {
-      navigator.share({ title: 'Lumo', text: body }).catch(function(){});
+      navigator.share({ title: 'يُبدِع', text: body }).catch(function(){});
       return;
     }
     window.open('https://wa.me/?text=' + encodeURIComponent(body), '_blank');
@@ -816,19 +816,19 @@ document.addEventListener('visibilitychange', () => {
   }
   wireShare('shareWrite', function(){
     var t = $('writeOut').textContent.trim();
-    if (t) share('من Lumo', t, null);
+    if (t) share('من يُبدِع', t, null);
   });
   wireShare('shareCode', function(){
     var t = $('codeOut').textContent.trim();
-    if (t) share('كود من Lumo', t, null);
+    if (t) share('كود من يُبدِع', t, null);
   });
   wireShare('shareStt', function(){
     var t = $('sttOut').textContent.trim();
-    if (t) share('تفريغ من Lumo', t, null);
+    if (t) share('تفريغ من يُبدِع', t, null);
   });
   wireShare('shareImage', function(){
     var u = $('imgEl').src;
-    if (u) share('صورة من Lumo', $('imgInput').value, u);
+    if (u) share('صورة من يُبدِع', $('imgInput').value, u);
   });
 
   // record results automatically
@@ -965,7 +965,7 @@ document.addEventListener('visibilitychange', () => {
 
   $('chShare').addEventListener('click', function(){
     var text = $('chOut').textContent.slice(0, 1500);
-    if (navigator.share) { navigator.share({ title: 'Lumo', text: text }).catch(function(){}); return; }
+    if (navigator.share) { navigator.share({ title: 'يُبدِع', text: text }).catch(function(){}); return; }
     window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
   });
 
