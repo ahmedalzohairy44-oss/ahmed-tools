@@ -475,6 +475,7 @@ $('imgGo').addEventListener('click', async () => {
       btn.textContent = 'بيرسم… (ممكن ياخد نص دقيقة)';
       res = await fetch(url);
     }
+    if (res.status === 402) throw new Error('الصور عليها حد مجانى: صورة واحدة كل ٤٥ ثانية. جرّب تانى بعد دقيقة.');
     if (!res.ok) throw new Error('توليد الصور مش متاح دلوقتى. باقى الأدوات شغالة عادى.');
     const blob = await res.blob();
     $('imgEl').src = URL.createObjectURL(blob);
